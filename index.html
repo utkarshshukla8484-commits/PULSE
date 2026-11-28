@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>PULSE — Guided Workout &amp; Form-Feedback Experience</title>
-<meta name="description" content="A next-generation guided workout and form-feedback platform. Built client-side with zero backend, featuring Web Audio synthesis, Web Speech coach, dynamic SVG animations, and localStorage persistence." />
+<meta name="description" content="A next-generation guided workout and form-feedback platform. Built client-side with zero backend, featuring Web Audio synthesis, Web Speech coach, dynamic SVG animations, live rule-based coaching, and localStorage persistence." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
@@ -18,12 +18,22 @@
 <!-- Confetti Canvas for Summary Celebration -->
 <canvas id="confetti-canvas"></canvas>
 
+<!-- 3-2-1 Get Ready Countdown Overlay -->
+<div class="ready-overlay" id="ready-overlay" aria-hidden="true">
+  <div class="ready-card">
+    <span class="ready-eyebrow">Get Into Position</span>
+    <h2 class="ready-exercise" id="ready-exercise-name">Push-Ups</h2>
+    <div class="ready-number" id="ready-number">3</div>
+    <button class="btn-secondary ready-skip" id="btn-skip-ready">Start Immediately &rarr;</button>
+  </div>
+</div>
+
 <!-- ============ TOP BAR ============ -->
 <header class="topbar">
   <div class="brand">
     <span class="brand-mark"></span>
     <span class="brand-name">PULSE</span>
-    <span class="brand-badge">PRO v2.5</span>
+    <span class="brand-badge">PRO v3.0</span>
   </div>
 
   <div class="topbar-actions">
@@ -37,6 +47,12 @@
     <button class="topbar-btn active" id="btn-toggle-voice" title="Toggle AI Voice Coach (Web Speech API)">
       <span class="btn-icon">🗣️</span>
       <span class="btn-text">Voice Coach</span>
+    </button>
+
+    <!-- Workout Beat Groove Toggle -->
+    <button class="topbar-btn" id="btn-toggle-beat" title="Toggle Synthesized Gym Beat (118 BPM)">
+      <span class="btn-icon">🎵</span>
+      <span class="btn-text">Beat</span>
     </button>
 
     <!-- Workout History Button -->
@@ -55,8 +71,94 @@
 
 <main class="app-shell">
 
+  <!-- Top-Level Mode Switcher (Muscle Map vs Guided Routines) -->
+  <div class="mode-switcher-bar" id="mode-switcher-bar">
+    <button class="mode-switch-btn active" id="btn-mode-wiki" data-mode="wiki">
+      <span>🧬</span> Interactive Muscle Map
+    </button>
+    <button class="mode-switch-btn" id="btn-mode-routines" data-mode="start">
+      <span>⚡</span> Guided Routines &amp; Builder
+    </button>
+  </div>
+
+  <!-- ============ SCREEN 0 : MUSCLEWIKI INTERACTIVE ANATOMY & EXERCISE WIKI ============ -->
+  <section id="screen-wiki" class="screen screen-wiki active">
+    <div class="wiki-hero">
+      <div>
+        <p class="eyebrow-line">Interactive Muscle Encyclopedia</p>
+        <h1 class="wiki-title">Click Any Muscle to Train</h1>
+        <p class="wiki-sub">Select a muscle region on the front or back anatomy map to inspect animated form guides, biomechanical cues &amp; launch a zero-backend guided session.</p>
+      </div>
+      <div class="wiki-hero-stats">
+        <span class="meta-pill">💪 10 Muscle Groups</span>
+        <span class="meta-pill">🎯 19 Animated Exercises</span>
+      </div>
+    </div>
+
+    <div class="wiki-layout">
+      <!-- Left: Interactive Front & Back Anatomy Map -->
+      <div class="panel anatomy-panel">
+        <div class="anatomy-toolbar">
+          <div class="anatomy-gender-pills" role="group" aria-label="Body Type">
+            <button class="gender-pill active" id="btn-gender-male" data-gender="male">♂️ Male</button>
+            <button class="gender-pill" id="btn-gender-female" data-gender="female">♀️ Female</button>
+          </div>
+          <div class="anatomy-view-pills">
+            <button class="view-pill active" data-view="both">Front &amp; Back</button>
+            <button class="view-pill" data-view="front">Front</button>
+            <button class="view-pill" data-view="back">Back</button>
+          </div>
+          <span class="anatomy-hover-chip" id="anatomy-hover-label">Hover or tap a muscle</span>
+        </div>
+
+        <div class="anatomy-stage" id="anatomy-stage">
+          <div class="anatomy-figure-wrap" id="anatomy-wrap-front">
+            <span class="anatomy-caption">FRONT VIEW</span>
+            <div id="anatomy-front-mount"></div>
+          </div>
+          <div class="anatomy-figure-wrap" id="anatomy-wrap-back">
+            <span class="anatomy-caption">BACK VIEW</span>
+            <div id="anatomy-back-mount"></div>
+          </div>
+        </div>
+
+        <div class="muscle-pill-bar" id="muscle-pill-bar">
+          <!-- Populated via app.js -->
+        </div>
+      </div>
+
+      <!-- Right: Filtered Exercise Wiki & Instant Train -->
+      <div class="panel wiki-results-panel">
+        <div class="wiki-results-header">
+          <div>
+            <span class="muscle-tag" id="wiki-selected-badge">All Muscles</span>
+            <h2 class="wiki-muscle-title" id="wiki-muscle-title">All Muscle Groups</h2>
+            <p class="wiki-muscle-sub" id="wiki-muscle-sub">Complete bodyweight exercise wiki with live animated form guides</p>
+          </div>
+          <button class="btn-primary btn-train-muscle" id="btn-train-muscle">
+            <span>▶ Train Selection</span>
+          </button>
+        </div>
+
+        <div class="wiki-filter-bar">
+          <input type="search" id="wiki-search-input" class="wiki-search" placeholder="Search exercise or cue (e.g. squat, core)..." />
+          <div class="wiki-diff-pills">
+            <button class="wiki-diff-pill active" data-diff="all">All</button>
+            <button class="wiki-diff-pill" data-diff="Beginner">Beginner</button>
+            <button class="wiki-diff-pill" data-diff="Intermediate">Intermediate</button>
+            <button class="wiki-diff-pill" data-diff="Intense">Intense</button>
+          </div>
+        </div>
+
+        <div class="wiki-exercise-grid" id="wiki-exercise-grid">
+          <!-- Populated via app.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ SCREEN 1 : START ============ -->
-  <section id="screen-start" class="screen screen-start active">
+  <section id="screen-start" class="screen screen-start">
     <div class="start-card">
       <div class="start-header-row">
         <div>
@@ -84,6 +186,38 @@
         <button class="routine-tab" data-routine="lower_body">
           <span class="tab-icon">🦵</span> Legs &amp; Glutes
         </button>
+        <button class="routine-tab" data-routine="sculpt_tone">
+          <span class="tab-icon">✨</span> Sculpt &amp; Tone
+        </button>
+        <button class="routine-tab" data-routine="custom" id="tab-custom-routine">
+          <span class="tab-icon">🛠️</span> Custom
+        </button>
+      </div>
+
+      <!-- Personalization Bar (Weight, Intensity & Voice) -->
+      <div class="profile-bar">
+        <label class="profile-weight-wrap" for="input-user-weight">
+          <span>⚖️ Weight</span>
+          <input type="number" id="input-user-weight" min="35" max="180" value="70" />
+          <span class="unit">kg</span>
+        </label>
+
+        <div class="difficulty-pills" role="group" aria-label="Workout Intensity">
+          <span class="diff-label">Intensity:</span>
+          <button class="diff-pill" data-scale="0.8">Beginner</button>
+          <button class="diff-pill active" data-scale="1">Standard</button>
+          <button class="diff-pill" data-scale="1.25">Pro</button>
+        </div>
+
+        <label class="voice-select-wrap" for="select-coach-voice">
+          <span>🗣️</span>
+          <select id="select-coach-voice" title="Choose Coach Voice"></select>
+          <button type="button" class="btn-test-voice" id="btn-test-voice" title="Test coach voice">Test</button>
+        </label>
+
+        <button class="btn-build-custom" id="btn-open-custom" title="Build or edit your custom workout">
+          ✏️ Edit Custom
+        </button>
       </div>
 
       <!-- Routine Meta Badges -->
@@ -93,6 +227,8 @@
         <span class="meta-pill" id="meta-calories">🔥 ~95 kcal</span>
         <span class="meta-pill" id="meta-count">📋 6 Exercises</span>
       </div>
+
+      <div class="overload-banner" id="overload-banner" style="display:none;"></div>
 
       <p class="start-sub" id="start-routine-sub">Total strength &amp; metabolic conditioning</p>
 
@@ -107,6 +243,7 @@
       <div class="start-footer-features">
         <span>🔒 Zero Backend &bull; 100% Client-Side Privacy</span>
         <span>💾 LocalStorage Persistence</span>
+        <span>🧠 Live Rule-Based Coach</span>
         <span>🔊 Web Audio Engine</span>
       </div>
     </div>
@@ -117,7 +254,10 @@
 
     <!-- Player Header Info -->
     <div class="player-top-strip">
-      <div class="routine-indicator" id="player-routine-indicator">Full-Body Circuit</div>
+      <div class="player-left-strip">
+        <button class="btn-control-chip" id="btn-exit-workout" title="Return to Muscle Map / Routines">&larr; Exit</button>
+        <div class="routine-indicator" id="player-routine-indicator">Full-Body Circuit</div>
+      </div>
       <div class="live-stats-strip">
         <span class="live-stat-chip" id="chip-calories">🔥 <strong id="val-calories">0</strong> kcal</span>
         <span class="live-stat-chip" id="chip-time">⏱️ <strong id="val-active-time">00:00</strong></span>
@@ -140,12 +280,25 @@
 
     <div class="player-grid">
 
-      <!-- Exercise illustration + coaching cues -->
+      <!-- Exercise illustration + video demo + coaching cues -->
       <div class="panel exercise-panel">
+        <div class="media-toggle-bar">
+          <button class="media-pill active" id="btn-player-mode-anim">🧬 Animation</button>
+          <button class="media-pill" id="btn-player-mode-video">🎬 Video Demo</button>
+        </div>
+
         <div class="exercise-icon-stage" id="exercise-stage">
           <div class="stage-glow-ring"></div>
           <svg id="exercise-icon" class="exercise-icon" viewBox="0 0 200 200"></svg>
         </div>
+
+        <div class="yt-embed-box" id="player-video-wrap" style="display:none;">
+          <div class="yt-frame-wrap" id="player-yt-frame"></div>
+          <div class="yt-meta-bar">
+            <a id="player-yt-external" href="#" target="_blank" rel="noopener noreferrer" class="yt-ext-link">Open on YouTube ↗</a>
+          </div>
+        </div>
+
         <h2 class="exercise-name" id="exercise-name">Push-Ups</h2>
         <span class="muscle-tag" id="exercise-muscle">Chest &amp; Triceps</span>
 
@@ -172,6 +325,12 @@
           <div class="rep-quick-bar">
             <button class="btn-quick" id="btn-rep-quick-target">Hit Target</button>
             <button class="btn-quick" id="btn-rep-quick-plus5">+5 Reps</button>
+            <button class="btn-quick btn-pacer" id="btn-toggle-pacer" title="Auto-increment reps at guided cadence">⏱️ Auto-Pace: OFF</button>
+          </div>
+
+          <div class="pacer-indicator" id="pacer-indicator" style="display:none;">
+            <span class="pacer-dot"></span>
+            <span class="pacer-phase" id="pacer-phase">CADENCE: LOWER SLOWLY...</span>
           </div>
         </div>
 
@@ -192,6 +351,14 @@
           </div>
         </div>
 
+        <!-- 1-Tap Form Self-Check -->
+        <div class="feel-check-row" id="feel-check-row" role="group" aria-label="Set Form Check">
+          <span class="feel-label">Form Check:</span>
+          <button class="feel-pill active" data-feel="clean">✓ Clean</button>
+          <button class="feel-pill" data-feel="shaky">⚡ Shaky</button>
+          <button class="feel-pill" data-feel="easy">🔥 Easy</button>
+        </div>
+
         <button class="btn-primary btn-log" id="btn-log-set">Log This Set ↗</button>
       </div>
     </div>
@@ -200,6 +367,36 @@
     <div class="feedback-toast" id="feedback-toast">
       <div class="feedback-icon" id="feedback-icon">✓</div>
       <p class="feedback-message" id="feedback-message"></p>
+    </div>
+
+    <!-- Persistent Live Form-Feedback Panel -->
+    <div class="panel coach-panel" id="coach-panel">
+      <div class="coach-panel-header">
+        <div class="coach-title-wrap">
+          <span class="live-dot"></span>
+          <h3 class="coach-panel-title">Live Form-Feedback Coach</h3>
+          <span class="coach-engine-tag">Rule-Based Engine</span>
+        </div>
+        <div class="coach-metrics-pills">
+          <button class="btn-hype" id="btn-hype-boost" title="Play instant motivational synth burst & coach hype">⚡ Hype Boost</button>
+          <span class="coach-metric-pill" id="coach-tempo-pill">Tempo: --</span>
+          <span class="coach-metric-pill score-pill" id="coach-score-pill">Form Score: <strong>90%</strong></span>
+        </div>
+      </div>
+
+      <div class="coach-feed" id="coach-feed">
+        <div class="coach-feed-item tone-neutral">
+          <span class="coach-feed-tag">READY</span>
+          <p>Log your sets and optionally tap a Form Check tag — real-time cadence, fatigue, and posture coaching will appear here.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="shortcut-hint">
+      <span><kbd>Space</kbd> +1 Rep / Hold</span>
+      <span><kbd>Enter</kbd> Log Set</span>
+      <span><kbd>P</kbd> Pause</span>
+      <span><kbd>S</kbd> Skip Rest</span>
     </div>
   </section>
 
@@ -224,6 +421,7 @@
     </div>
 
     <p class="rest-next" id="rest-next-label">Next: Squats — Set 2</p>
+    <p class="rest-coach-tip" id="rest-coach-tip"></p>
 
     <button class="btn-secondary" id="btn-skip-rest">Skip Rest &rarr;</button>
   </section>
@@ -251,6 +449,10 @@
         <div class="stat-block">
           <span class="stat-number" id="stat-total-calories">0</span>
           <span class="stat-label">Est. Calories</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-number" id="stat-form-score">90%</span>
+          <span class="stat-label">Form Score</span>
         </div>
       </div>
 
@@ -294,6 +496,19 @@
         <strong id="hist-all-calories">0</strong>
         <span>kcal Burned</span>
       </div>
+      <div class="hist-metric">
+        <strong id="hist-streak-days">0d</strong>
+        <span>Day Streak</span>
+      </div>
+    </div>
+
+    <!-- 7-Day Activity Chart -->
+    <div class="week-chart-card">
+      <div class="week-chart-header">
+        <span>Last 7 Days Activity</span>
+        <span class="week-chart-sub" id="week-chart-sub">0 sessions this week</span>
+      </div>
+      <div class="week-chart-bars" id="history-week-chart"></div>
     </div>
 
     <div class="history-list" id="history-list">
@@ -303,6 +518,35 @@
     <div class="modal-footer">
       <button class="btn-danger-outline" id="btn-clear-history">Clear History</button>
       <button class="btn-secondary" id="btn-dismiss-history">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL : CUSTOM ROUTINE BUILDER ============ -->
+<div class="modal-overlay" id="modal-custom">
+  <div class="modal-card modal-custom-card">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <h2>Custom Routine Builder</h2>
+        <span class="modal-badge">Saved in LocalStorage</span>
+      </div>
+      <button class="modal-close" id="btn-close-custom">&times;</button>
+    </div>
+
+    <div class="custom-name-row">
+      <label for="custom-routine-name">Routine Name</label>
+      <input type="text" id="custom-routine-name" value="My Custom Mix" maxlength="32" />
+    </div>
+
+    <p class="custom-help">Select exercises and tune your target sets &amp; reps/hold seconds:</p>
+
+    <div class="custom-exercise-picker" id="custom-exercise-picker">
+      <!-- Populated via app.js -->
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-secondary" id="btn-cancel-custom">Cancel</button>
+      <button class="btn-primary" id="btn-save-custom">Save Custom Routine</button>
     </div>
   </div>
 </div>
@@ -325,33 +569,79 @@
       </div>
 
       <div class="info-box">
-        <h3>2. Web Storage API (`localStorage`)</h3>
-        <p>Session performance metrics (reps, sets, elapsed seconds, estimated kcal, timestamps) are serialized into JSON and stored persistently across page reloads via the browser's native key-value engine.</p>
+        <h3>2. Rule-Based Live Coach Engine</h3>
+        <p>Evaluates manually logged reps, set duration (tempo), set-to-set fatigue drops, and self-reported form tags to deliver real-time biomechanical cues and dynamic rest adjustments.</p>
       </div>
 
       <div class="info-box">
-        <h3>3. Web Audio API Sound Synthesizer</h3>
-        <p>Countdown beeps, button tick frequencies, and victory chimes are synthesized directly in real time using <code>AudioContext</code> oscillators (sine/square waveforms), eliminating the need for external MP3 assets.</p>
+        <h3>3. Web Storage API (`localStorage`)</h3>
+        <p>Session metrics, user body weight, custom routines, and 7-day activity streaks are serialized into JSON and persisted across reloads via the browser's native key-value store.</p>
       </div>
 
       <div class="info-box">
-        <h3>4. Web Speech API Voice Coach</h3>
-        <p>Native browser <code>window.speechSynthesis</code> acts as a hands-free virtual trainer, providing auditory cues ("Starting Push-ups", "Halfway there", "Rest now") during demanding sets.</p>
+        <h3>4. Web Audio &amp; Web Speech API</h3>
+        <p>Oscillator nodes synthesize countdown ticks, rep pacer beats, and chimes with zero MP3 assets, paired with <code>window.speechSynthesis</code> hands-free vocal cues.</p>
       </div>
 
       <div class="info-box">
         <h3>5. Vector SVG Rigging &amp; CSS Keyframes</h3>
-        <p>Every exercise avatar is constructed with clean SVG vector geometry. Movement is coordinated via hardware-accelerated CSS keyframe matrices (rotations, joint pivots, and isometric breathing animations).</p>
+        <p>Every exercise avatar is constructed with clean SVG vector geometry. Movement is coordinated via hardware-accelerated CSS keyframe matrices that pause cleanly with state.</p>
       </div>
 
       <div class="info-box">
         <h3>6. Physiological MET Calorie Model</h3>
-        <p>Energy expenditure is computed dynamically using clinical Metabolic Equivalent of Task (MET) ratings mapped to each exercise's real-time duration and set volume.</p>
+        <p>Energy expenditure is computed dynamically using clinical Metabolic Equivalent of Task (MET) ratings scaled by user body weight and resting vs. active phase.</p>
       </div>
     </div>
 
     <div class="modal-footer">
       <button class="btn-primary" id="btn-dismiss-info">Back to App</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL : EXERCISE DETAIL WIKI ============ -->
+<div class="modal-overlay" id="modal-exercise-detail">
+  <div class="modal-card modal-wiki-card">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <h2 id="wiki-modal-title">Push-Ups</h2>
+        <span class="modal-badge" id="wiki-modal-muscle">Chest &amp; Triceps</span>
+      </div>
+      <button class="modal-close" id="btn-close-wiki-modal">&times;</button>
+    </div>
+
+    <div class="wiki-modal-body">
+      <div class="wiki-modal-stage">
+        <div class="media-toggle-bar">
+          <button class="media-pill active" id="btn-wiki-mode-anim">🧬 SVG</button>
+          <button class="media-pill" id="btn-wiki-mode-video">🎬 YouTube</button>
+        </div>
+        <svg id="wiki-modal-svg" class="exercise-icon" viewBox="0 0 200 200"></svg>
+        <div class="yt-embed-box" id="wiki-video-wrap" style="display:none;">
+          <div class="yt-frame-wrap" id="wiki-yt-frame"></div>
+          <a id="wiki-yt-external" href="#" target="_blank" rel="noopener noreferrer" class="yt-ext-link">Open on YouTube ↗</a>
+        </div>
+        <div class="wiki-modal-meta" id="wiki-modal-meta"></div>
+      </div>
+      <div class="wiki-modal-info">
+        <h4>How To Perform</h4>
+        <p id="wiki-modal-instructions"></p>
+        <h4>Key Biomechanical Cues</h4>
+        <div class="cue-chips" id="wiki-modal-cues"></div>
+        <h4>Common Mistake To Avoid</h4>
+        <p class="wiki-modal-mistake" id="wiki-modal-mistake"></p>
+        <h4>Custom YouTube Video Link</h4>
+        <div class="yt-custom-row">
+          <input type="url" id="input-custom-yt" placeholder="Paste any YouTube watch / shorts / youtu.be link..." />
+          <button class="btn-quick" id="btn-save-custom-yt">Save &amp; Play</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-secondary" id="btn-wiki-add-custom">+ Add to Custom Routine</button>
+      <button class="btn-primary" id="btn-wiki-quick-train">▶ Quick Train (3 Sets)</button>
     </div>
   </div>
 </div>

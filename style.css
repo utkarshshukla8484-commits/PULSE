@@ -201,7 +201,7 @@ body::after {
 .app-shell {
   position: relative;
   z-index: 1;
-  max-width: 940px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: clamp(24px, 4vw, 44px) clamp(16px, 4vw, 28px) 80px;
 }
@@ -1168,116 +1168,127 @@ body::after {
   flex: 1;
 }
 
-/* ═══════════ MODERN ILLUSTRATED AVATARS (v3.0) ═══════════ */
+/* === MODERN ILLUSTRATED AVATARS (v3.1 SMOOTH KINETICS) === */
 
-/* 1. Push-Ups Loop */
+/* Kinetic Stage Pulse on Rep / Beat */
+.exercise-icon-stage.stage-pulse {
+  animation: stageShockwave 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes stageShockwave {
+  0%   { box-shadow: 0 0 0 8px rgba(205,251,70,0.03), 0 16px 36px rgba(0,0,0,0.55); transform: scale(1); }
+  45%  { box-shadow: 0 0 0 16px rgba(205,251,70,0.22), 0 0 42px rgba(205,251,70,0.35); transform: scale(1.035); }
+  100% { box-shadow: 0 0 0 8px rgba(205,251,70,0.03), 0 16px 36px rgba(0,0,0,0.55); transform: scale(1); }
+}
+
+/* 1. Push-Ups Loop (Smooth eccentric + explosive press) */
 .avatar-pushup .pushup-body-rig {
   transform-origin: 160px 150px;
-  animation: loopPushup 1.6s ease-in-out infinite;
+  animation: loopPushup 1.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 @keyframes loopPushup {
   0%, 100% { transform: rotate(0deg); }
-  42%, 56% { transform: rotate(13.5deg); }
+  50%      { transform: rotate(14.5deg); }
+  62%      { transform: rotate(13.5deg); }
 }
 .avatar-pushup .pushup-arm-front {
-  animation: loopPushupArm 1.6s ease-in-out infinite;
+  animation: loopPushupArm 1.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 @keyframes loopPushupArm {
   0%, 100% { stroke: #ffcfab; stroke-width: 9.5; }
-  42%, 56% { stroke: var(--accent); stroke-width: 11; filter: drop-shadow(0 0 6px var(--accent-glow)); }
+  45%, 62% { stroke: var(--accent); stroke-width: 11.5; filter: drop-shadow(0 0 8px var(--accent-glow)); }
 }
 .avatar-pushup .anim-pushup-shadow {
-  animation: loopPushupShadow 1.6s ease-in-out infinite;
+  animation: loopPushupShadow 1.5s ease-in-out infinite;
   transform-origin: 100px 154px;
 }
 @keyframes loopPushupShadow {
-  0%, 100% { transform: scaleX(0.9); opacity: 0.4; }
-  42%, 56% { transform: scaleX(1.15); opacity: 0.8; }
+  0%, 100% { transform: scaleX(0.92); opacity: 0.38; }
+  50%, 62% { transform: scaleX(1.18); opacity: 0.85; }
 }
 
-/* 2. Air Squats Loop */
+/* 2. Air Squats Loop (Deep tempo + counterbalance arms) */
 .avatar-squat .squat-head,
 .avatar-squat .squat-torso,
 .avatar-squat .squat-pelvis {
-  animation: loopSquatTorso 1.8s ease-in-out infinite;
+  animation: loopSquatTorso 1.7s cubic-bezier(0.42, 0, 0.58, 1) infinite;
 }
 @keyframes loopSquatTorso {
   0%, 100% { transform: translateY(0); }
-  44%, 56% { transform: translateY(30px); }
+  46%, 58% { transform: translateY(32px); }
 }
 .avatar-squat .squat-arms {
   transform-origin: 100px 74px;
-  animation: loopSquatArms 1.8s ease-in-out infinite;
+  animation: loopSquatArms 1.7s cubic-bezier(0.42, 0, 0.58, 1) infinite;
 }
 @keyframes loopSquatArms {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  44%, 56% { transform: translateY(22px) rotate(-6deg); }
+  46%, 58% { transform: translateY(24px) rotate(-10deg); }
 }
 .avatar-squat .squat-leg-l {
   transform-origin: 80px 166px;
-  animation: loopSquatLegL 1.8s ease-in-out infinite;
+  animation: loopSquatLegL 1.7s cubic-bezier(0.42, 0, 0.58, 1) infinite;
 }
 @keyframes loopSquatLegL {
   0%, 100% { transform: scaleY(1); }
-  44%, 56% { transform: scaleY(0.72) translateX(-5px); }
+  46%, 58% { transform: scaleY(0.7) translateX(-6px); filter: drop-shadow(0 0 5px rgba(205,251,70,0.35)); }
 }
 .avatar-squat .squat-leg-r {
   transform-origin: 120px 166px;
-  animation: loopSquatLegR 1.8s ease-in-out infinite;
+  animation: loopSquatLegR 1.7s cubic-bezier(0.42, 0, 0.58, 1) infinite;
 }
 @keyframes loopSquatLegR {
   0%, 100% { transform: scaleY(1); }
-  44%, 56% { transform: scaleY(0.72) translateX(5px); }
+  46%, 58% { transform: scaleY(0.7) translateX(6px); filter: drop-shadow(0 0 5px rgba(205,251,70,0.35)); }
 }
 .avatar-squat .anim-squat-shadow {
   transform-origin: 100px 172px;
-  animation: loopSquatShadow 1.8s ease-in-out infinite;
+  animation: loopSquatShadow 1.7s ease-in-out infinite;
 }
 @keyframes loopSquatShadow {
   0%, 100% { transform: scale(1); opacity: 0.4; }
-  44%, 56% { transform: scale(1.25); opacity: 0.8; }
+  46%, 58% { transform: scale(1.28); opacity: 0.85; }
 }
 
 /* 3. Alternating Lunges Loop */
 .avatar-lunge .lunge-rig {
-  animation: loopLunge 1.8s ease-in-out infinite;
+  animation: loopLunge 1.7s cubic-bezier(0.42, 0, 0.58, 1) infinite;
   transform-origin: 100px 172px;
 }
 @keyframes loopLunge {
   0%, 100% { transform: translateY(0); }
-  44%, 56% { transform: translateY(20px); }
+  46%, 58% { transform: translateY(22px); }
 }
 .avatar-lunge .lunge-front-leg {
   transform-origin: 138px 166px;
-  animation: loopLungeFrontLeg 1.8s ease-in-out infinite;
+  animation: loopLungeFrontLeg 1.7s cubic-bezier(0.42, 0, 0.58, 1) infinite;
 }
 @keyframes loopLungeFrontLeg {
   0%, 100% { transform: scaleY(1); }
-  44%, 56% { transform: scaleY(0.82) translateX(3px); }
+  46%, 58% { transform: scaleY(0.8) translateX(4px); filter: drop-shadow(0 0 5px rgba(205,251,70,0.35)); }
 }
 .avatar-lunge .lunge-back-leg {
   transform-origin: 58px 165px;
-  animation: loopLungeBackLeg 1.8s ease-in-out infinite;
+  animation: loopLungeBackLeg 1.7s cubic-bezier(0.42, 0, 0.58, 1) infinite;
 }
 @keyframes loopLungeBackLeg {
   0%, 100% { transform: scaleY(1); }
-  44%, 56% { transform: scaleY(0.78) translateY(4px); }
+  46%, 58% { transform: scaleY(0.76) translateY(5px); }
 }
 .avatar-lunge .lunge-arm-l {
   transform-origin: 92px 76px;
-  animation: loopLungeArmL 1.8s ease-in-out infinite;
+  animation: loopLungeArmL 1.7s ease-in-out infinite;
 }
 .avatar-lunge .lunge-arm-r {
   transform-origin: 110px 76px;
-  animation: loopLungeArmR 1.8s ease-in-out infinite;
+  animation: loopLungeArmR 1.7s ease-in-out infinite;
 }
 @keyframes loopLungeArmL {
   0%, 100% { transform: rotate(0deg); }
-  44%, 56% { transform: rotate(-18deg); }
+  46%, 58% { transform: rotate(-22deg); }
 }
 @keyframes loopLungeArmR {
   0%, 100% { transform: rotate(0deg); }
-  44%, 56% { transform: rotate(20deg); }
+  46%, 58% { transform: rotate(24deg); }
 }
 
 /* 4. Plank Hold Loop */
@@ -1287,206 +1298,206 @@ body::after {
 }
 @keyframes loopPlankBreath {
   0%, 100% { transform: translateY(0) scaleY(1); }
-  50%      { transform: translateY(-2px) scaleY(1.015); }
+  50%      { transform: translateY(-2.5px) scaleY(1.018); }
 }
 .anim-plank-core-glow {
   transform-origin: 96px 118px;
-  animation: loopCorePulse 1.8s ease-in-out infinite;
+  animation: loopCorePulse 1.6s ease-in-out infinite;
 }
 @keyframes loopCorePulse {
   0%, 100% { opacity: 0.25; transform: scale(0.9); }
-  50%      { opacity: 0.88; transform: scale(1.18); filter: drop-shadow(0 0 10px var(--accent-glow)); }
+  50%      { opacity: 0.95; transform: scale(1.24); filter: drop-shadow(0 0 12px var(--accent-glow)); }
 }
 
-/* 5. Jumping Jacks Loop */
+/* 5. Jumping Jacks Loop (Snappy athletic spring) */
 .avatar-jack .jack-char-rig {
-  animation: loopJackHop 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: loopJackHop 0.92s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
   transform-origin: 100px 172px;
 }
 @keyframes loopJackHop {
   0%, 100% { transform: translateY(0); }
-  44%      { transform: translateY(-14px); }
-  56%      { transform: translateY(-12px); }
-  75%      { transform: translateY(0); }
+  44%      { transform: translateY(-16px); }
+  58%      { transform: translateY(-12px); }
+  78%      { transform: translateY(0); }
 }
 .avatar-jack .jack-arm-l {
   transform-origin: 88px 70px;
-  animation: loopJackArmL 1s ease-in-out infinite;
+  animation: loopJackArmL 0.92s ease-in-out infinite;
 }
 .avatar-jack .jack-arm-r {
   transform-origin: 112px 70px;
-  animation: loopJackArmR 1s ease-in-out infinite;
+  animation: loopJackArmR 0.92s ease-in-out infinite;
 }
 @keyframes loopJackArmL {
   0%, 100% { transform: rotate(0deg); }
-  44%, 56% { transform: rotate(-130deg); }
+  42%, 58% { transform: rotate(-135deg); }
 }
 @keyframes loopJackArmR {
   0%, 100% { transform: rotate(0deg); }
-  44%, 56% { transform: rotate(130deg); }
+  42%, 58% { transform: rotate(135deg); }
 }
 .avatar-jack .jack-leg-l {
   transform-origin: 90px 116px;
-  animation: loopJackLegL 1s ease-in-out infinite;
+  animation: loopJackLegL 0.92s ease-in-out infinite;
 }
 .avatar-jack .jack-leg-r {
   transform-origin: 110px 116px;
-  animation: loopJackLegR 1s ease-in-out infinite;
+  animation: loopJackLegR 0.92s ease-in-out infinite;
 }
 @keyframes loopJackLegL {
   0%, 100% { transform: rotate(0deg); }
-  44%, 56% { transform: rotate(-22deg); }
+  42%, 58% { transform: rotate(-24deg); }
 }
 @keyframes loopJackLegR {
   0%, 100% { transform: rotate(0deg); }
-  44%, 56% { transform: rotate(22deg); }
+  42%, 58% { transform: rotate(24deg); }
 }
 .avatar-jack .anim-jack-shadow {
   transform-origin: 100px 172px;
-  animation: loopJackShadow 1s ease-in-out infinite;
+  animation: loopJackShadow 0.92s ease-in-out infinite;
 }
 @keyframes loopJackShadow {
   0%, 100% { transform: scale(1); opacity: 0.45; }
-  44%, 56% { transform: scale(1.3, 0.8); opacity: 0.25; }
+  44%, 58% { transform: scale(1.32, 0.78); opacity: 0.22; }
 }
 
-/* 6. Bicycle Crunches Loop */
+/* 6. Bicycle Crunches Loop (Alternating crunch & pedal) */
 .avatar-crunch .crunch-torso-group {
   transform-origin: 114px 138px;
-  animation: loopCrunchTorso 1.3s ease-in-out infinite alternate;
+  animation: loopCrunchTorso 1.15s ease-in-out infinite alternate;
 }
 @keyframes loopCrunchTorso {
   from { transform: rotate(0deg); }
-  to   { transform: rotate(-9deg) translateY(-2px); }
+  to   { transform: rotate(-11deg) translateY(-3px); }
 }
 .avatar-crunch .crunch-leg-left {
   transform-origin: 114px 136px;
-  animation: loopPedalL 1.3s ease-in-out infinite alternate;
+  animation: loopPedalL 1.15s ease-in-out infinite alternate;
 }
 @keyframes loopPedalL {
   from { transform: rotate(0deg) scale(1); }
-  to   { transform: rotate(-28deg) translate(-8px, -4px); }
+  to   { transform: rotate(-34deg) translate(-10px, -5px); }
 }
 .avatar-crunch .crunch-leg-right {
   transform-origin: 114px 138px;
-  animation: loopPedalR 1.3s ease-in-out infinite alternate;
+  animation: loopPedalR 1.15s ease-in-out infinite alternate;
 }
 @keyframes loopPedalR {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(32deg) translate(6px, -12px); }
+  from { transform: rotate(-10deg) translate(-12px, -8px); }
+  to   { transform: rotate(22deg) translate(8px, -10px); }
 }
 
-/* 7. Mountain Climbers Loop */
+/* 7. Mountain Climbers Loop (True alternating sprint drive) */
 .avatar-climber .climber-sprint-knee {
   transform-origin: 120px 114px;
-  animation: loopClimberL 0.65s ease-in-out infinite alternate;
+  animation: loopClimberL 0.55s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
 }
 @keyframes loopClimberL {
-  from { transform: translate(0, 0); }
-  to   { transform: translate(-26px, -10px); }
+  from { transform: translate(18px, 4px); }
+  to   { transform: translate(-26px, -12px); }
 }
 .avatar-climber .climber-back-leg {
   transform-origin: 120px 114px;
-  animation: loopClimberR 0.65s ease-in-out infinite alternate;
+  animation: loopClimberR 0.55s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
 }
 @keyframes loopClimberR {
-  from { transform: translate(0, 0); }
-  to   { transform: translate(-22px, -8px); }
+  from { transform: translate(-34px, -10px); }
+  to   { transform: translate(4px, 4px); }
 }
 .avatar-climber .climber-body-rig {
-  animation: loopClimberBounce 0.32s ease-in-out infinite alternate;
+  animation: loopClimberBounce 0.275s ease-in-out infinite alternate;
   transform-origin: 56px 110px;
 }
 @keyframes loopClimberBounce {
   from { transform: translateY(0); }
-  to   { transform: translateY(-2px); }
+  to   { transform: translateY(-3px); }
 }
 
 /* 8. Wall Sit Loop */
 .avatar-wallsit .wallsit-body {
-  animation: loopWallSitBreathe 2.4s ease-in-out infinite;
+  animation: loopWallSitBreathe 2.2s ease-in-out infinite;
   transform-origin: 53px 114px;
 }
 @keyframes loopWallSitBreathe {
   0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(1.8px); }
+  50%      { transform: translateY(2px); }
 }
 .anim-wallsit-quad-glow {
   transform-origin: 84px 116px;
-  animation: loopQuadGlow 2s ease-in-out infinite;
+  animation: loopQuadGlow 1.8s ease-in-out infinite;
 }
 @keyframes loopQuadGlow {
   0%, 100% { opacity: 0.2; transform: scale(0.9); }
-  50%      { opacity: 0.9; transform: scale(1.22); filter: drop-shadow(0 0 10px var(--accent-glow)); }
+  50%      { opacity: 0.95; transform: scale(1.26); filter: drop-shadow(0 0 12px var(--accent-glow)); }
 }
 
-/* 9. High Knees Loop */
+/* 9. High Knees Loop (True alternating knee sprint) */
 .avatar-highknees .highknee-up {
   transform-origin: 92px 116px;
-  animation: loopHighKneeUp 0.55s ease-in-out infinite alternate;
+  animation: loopHighKneeUp 0.45s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
 }
 @keyframes loopHighKneeUp {
-  from { transform: translateY(0) rotate(0deg); }
-  to   { transform: translateY(-16px) rotate(-12deg); }
+  from { transform: translateY(16px) rotate(6deg); }
+  to   { transform: translateY(-16px) rotate(-14deg); }
 }
 .avatar-highknees .highknee-down {
   transform-origin: 108px 116px;
-  animation: loopHighKneeDown 0.55s ease-in-out infinite alternate;
+  animation: loopHighKneeDown 0.45s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
 }
 @keyframes loopHighKneeDown {
-  from { transform: translateY(0); }
-  to   { transform: translateY(-8px); }
+  from { transform: translateY(-22px) rotate(10deg); }
+  to   { transform: translateY(2px) rotate(0deg); }
 }
 .avatar-highknees .highknees-arms-l,
 .avatar-highknees .highknees-arm-l {
   transform-origin: 88px 68px;
-  animation: loopArmPumpL 0.55s ease-in-out infinite alternate;
+  animation: loopArmPumpL 0.45s ease-in-out infinite alternate;
 }
 .avatar-highknees .highknees-arms-r,
 .avatar-highknees .highknees-arm-r {
   transform-origin: 112px 68px;
-  animation: loopArmPumpR 0.55s ease-in-out infinite alternate;
+  animation: loopArmPumpR 0.45s ease-in-out infinite alternate;
 }
 @keyframes loopArmPumpL {
-  from { transform: rotate(-15deg); }
-  to   { transform: rotate(25deg); }
+  from { transform: rotate(-20deg); }
+  to   { transform: rotate(28deg); }
 }
 @keyframes loopArmPumpR {
-  from { transform: rotate(25deg); }
-  to   { transform: rotate(-15deg); }
+  from { transform: rotate(28deg); }
+  to   { transform: rotate(-20deg); }
 }
 .anim-highknees-shadow {
   transform-origin: 100px 172px;
-  animation: loopRunShadow 0.55s ease-in-out infinite alternate;
+  animation: loopRunShadow 0.45s ease-in-out infinite alternate;
 }
 @keyframes loopRunShadow {
-  from { transform: scale(0.9); opacity: 0.35; }
-  to   { transform: scale(1.1); opacity: 0.6; }
+  from { transform: scale(0.88); opacity: 0.35; }
+  to   { transform: scale(1.14); opacity: 0.65; }
 }
 
 /* 10. Plank Shoulder Taps Loop */
 .avatar-shouldertap .tap-hand-motion {
   transform-origin: 72px 112px;
-  animation: loopShoulderTap 1.6s ease-in-out infinite;
+  animation: loopShoulderTap 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 @keyframes loopShoulderTap {
   0%, 15%   { transform: rotate(0deg) translate(0, 0); }
-  35%, 50%  { transform: rotate(-35deg) translate(-10px, -6px); }
-  70%, 100% { transform: rotate(0deg) translate(0, 0); }
+  38%, 55%  { transform: rotate(-38deg) translate(-12px, -8px); filter: drop-shadow(0 0 6px var(--accent-glow)); }
+  75%, 100% { transform: rotate(0deg) translate(0, 0); }
 }
 .avatar-shouldertap .tap-body-rig {
   transform-origin: 100px 140px;
-  animation: loopTapSway 1.6s ease-in-out infinite;
+  animation: loopTapSway 1.4s ease-in-out infinite;
 }
 @keyframes loopTapSway {
   0%, 100% { transform: rotate(0deg); }
-  35%, 50% { transform: rotate(1.5deg); }
+  38%, 55% { transform: rotate(2deg); }
 }
 
 /* 11. Lying Leg Raises Loop */
 .avatar-legraise .legraise-legs-rig {
   transform-origin: 114px 144px;
-  animation: loopLegRaise 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: loopLegRaise 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 @keyframes loopLegRaise {
   0%       { transform: rotate(82deg); }
@@ -1496,37 +1507,43 @@ body::after {
 }
 .anim-legraise-abs-glow {
   transform-origin: 106px 138px;
-  animation: loopAbsPulse 2.6s ease-in-out infinite;
+  animation: loopAbsPulse 2.4s ease-in-out infinite;
 }
 @keyframes loopAbsPulse {
   0%, 100% { opacity: 0.2; transform: scale(0.9); }
-  44%, 56% { opacity: 0.9; transform: scale(1.25); filter: drop-shadow(0 0 8px var(--accent-glow)); }
+  44%, 56% { opacity: 0.95; transform: scale(1.28); filter: drop-shadow(0 0 10px var(--accent-glow)); }
 }
 
-/* 12. Deltoid Arm Circles Loop */
+/* 12. Deltoid Arm Circles Loop (Realistic tight orbital circles) */
 .avatar-armcircles .armcircle-arm-l {
   transform-origin: 88px 72px;
-  animation: loopCircleArmL 1.2s linear infinite;
+  animation: loopCircleArmL 0.9s linear infinite;
 }
 @keyframes loopCircleArmL {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  0%   { transform: translate(0px, -6px) rotate(4deg); }
+  25%  { transform: translate(5px, 0px) rotate(0deg); }
+  50%  { transform: translate(0px, 6px) rotate(-4deg); }
+  75%  { transform: translate(-5px, 0px) rotate(0deg); }
+  100% { transform: translate(0px, -6px) rotate(4deg); }
 }
 .avatar-armcircles .armcircle-arm-r {
   transform-origin: 112px 72px;
-  animation: loopCircleArmR 1.2s linear infinite;
+  animation: loopCircleArmR 0.9s linear infinite;
 }
 @keyframes loopCircleArmR {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(-360deg); }
+  0%   { transform: translate(0px, -6px) rotate(-4deg); }
+  25%  { transform: translate(-5px, 0px) rotate(0deg); }
+  50%  { transform: translate(0px, 6px) rotate(4deg); }
+  75%  { transform: translate(5px, 0px) rotate(0deg); }
+  100% { transform: translate(0px, -6px) rotate(-4deg); }
 }
 .anim-arm-ring-l {
   transform-origin: 34px 72px;
-  animation: loopRingPulse 1.2s linear infinite;
+  animation: loopRingPulse 0.9s linear infinite;
 }
 .anim-arm-ring-r {
   transform-origin: 166px 72px;
-  animation: loopRingPulse 1.2s linear infinite reverse;
+  animation: loopRingPulse 0.9s linear infinite reverse;
 }
 @keyframes loopRingPulse {
   from { transform: rotate(0deg); }
@@ -1749,6 +1766,1364 @@ body::after {
 .btn-danger-outline:hover {
   background: rgba(255,138,92,0.1);
   border-color: var(--warn);
+}
+
+/* ═══════════ v3.0 LIVE COACHING & PERSONALIZATION ═══════════ */
+
+/* Start Screen Personalization Bar */
+.profile-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+}
+.profile-weight-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.profile-weight-wrap input {
+  width: 56px;
+  background: var(--bg-panel-raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 4px 6px;
+  text-align: center;
+}
+.profile-weight-wrap input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.profile-weight-wrap .unit {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.difficulty-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.diff-label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-right: 2px;
+}
+.diff-pill {
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  color: var(--text-dim);
+  background: var(--bg-glass);
+  border: 1px solid var(--line-subtle);
+  transition: all var(--transition-fast);
+}
+.diff-pill:hover {
+  border-color: rgba(205, 251, 70, 0.35);
+  color: var(--text-main);
+}
+.diff-pill.active {
+  background: rgba(205, 251, 70, 0.16);
+  border-color: rgba(205, 251, 70, 0.45);
+  color: var(--accent);
+}
+
+.btn-build-custom {
+  margin-left: auto;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--info);
+  background: rgba(96, 205, 255, 0.1);
+  border: 1px solid rgba(96, 205, 255, 0.28);
+  padding: 5px 12px;
+  border-radius: 999px;
+  transition: all var(--transition-fast);
+}
+.btn-build-custom:hover {
+  background: rgba(96, 205, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.overload-banner {
+  margin-bottom: 12px;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(111, 227, 163, 0.09);
+  border: 1px solid rgba(111, 227, 163, 0.3);
+  color: var(--good);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* 3-2-1 Ready Overlay */
+.ready-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(4, 6, 4, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+.ready-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.ready-card {
+  text-align: center;
+  background: var(--bg-panel-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 36px 40px;
+  max-width: 380px;
+  width: 100%;
+  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.65);
+}
+.ready-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.ready-exercise {
+  font-family: var(--font-display);
+  font-size: 24px;
+  margin-top: 8px;
+  margin-bottom: 14px;
+}
+.ready-number {
+  font-family: var(--font-display);
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: 0 0 42px var(--accent-glow);
+  margin-bottom: 20px;
+  animation: repBump 0.35s ease;
+}
+.ready-skip {
+  max-width: 220px;
+  margin: 0 auto;
+}
+
+/* Pause state freezes SVG avatar animations */
+.is-paused .exercise-icon *,
+.is-paused .stage-glow-ring {
+  animation-play-state: paused !important;
+}
+.is-paused .exercise-icon-stage {
+  border-color: rgba(255, 138, 92, 0.45);
+  box-shadow: 0 0 0 8px rgba(255, 138, 92, 0.06), 0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
+/* Auto-Rep Pacer */
+.btn-pacer.active {
+  background: rgba(205, 251, 70, 0.16);
+  color: var(--accent);
+  border-color: rgba(205, 251, 70, 0.45);
+  box-shadow: 0 0 14px rgba(205, 251, 70, 0.2);
+}
+.pacer-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(205, 251, 70, 0.08);
+  border: 1px solid rgba(205, 251, 70, 0.25);
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--accent);
+}
+.pacer-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: pulseMark 0.8s ease-in-out infinite;
+}
+
+/* 1-Tap Form Check Pills */
+.feel-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+.feel-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.feel-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-glass);
+  border: 1px solid var(--line-subtle);
+  color: var(--text-dim);
+  transition: all var(--transition-fast);
+}
+.feel-pill:hover {
+  border-color: rgba(205, 251, 70, 0.35);
+  color: var(--text-main);
+}
+.feel-pill.active[data-feel="clean"] {
+  background: rgba(111, 227, 163, 0.15);
+  border-color: rgba(111, 227, 163, 0.5);
+  color: var(--good);
+}
+.feel-pill.active[data-feel="shaky"] {
+  background: rgba(255, 138, 92, 0.16);
+  border-color: rgba(255, 138, 92, 0.5);
+  color: var(--warn);
+}
+.feel-pill.active[data-feel="easy"] {
+  background: rgba(205, 251, 70, 0.16);
+  border-color: rgba(205, 251, 70, 0.5);
+  color: var(--accent);
+}
+
+/* Persistent Live Form-Feedback Coach Panel */
+.coach-panel {
+  margin-top: 16px;
+  padding: 20px 22px;
+}
+.coach-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.coach-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--good);
+  box-shadow: 0 0 10px var(--good);
+  animation: pulseMark 1.6s ease-in-out infinite;
+}
+.coach-panel-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+.coach-engine-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--bg-glass);
+  border: 1px solid var(--line-subtle);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.coach-metrics-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.coach-metric-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: var(--bg-glass);
+  border: 1px solid var(--line-subtle);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+.coach-metric-pill.score-pill strong {
+  color: var(--accent);
+}
+.coach-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.coach-feed-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.25);
+  border-left: 3px solid var(--accent);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+.coach-feed-item.tone-good,
+.coach-feed-item.tone-great {
+  border-left-color: var(--good);
+}
+.coach-feed-item.tone-warn {
+  border-left-color: var(--warn);
+}
+.coach-feed-item.tone-neutral {
+  border-left-color: var(--info);
+}
+.coach-feed-tag {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.coach-feed-item.tone-warn .coach-feed-tag {
+  color: var(--warn);
+}
+.coach-feed-item.tone-good .coach-feed-tag,
+.coach-feed-item.tone-great .coach-feed-tag {
+  color: var(--good);
+}
+
+/* Keyboard Shortcut Bar */
+.shortcut-hint {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.shortcut-hint kbd {
+  background: var(--bg-panel-raised);
+  border: 1px solid var(--line-subtle);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  color: var(--text-dim);
+  margin-right: 4px;
+}
+
+.rest-coach-tip {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  margin-bottom: 18px;
+  min-height: 18px;
+}
+
+/* 7-Day Activity Bar Chart in History Modal */
+.week-chart-card {
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+.week-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+.week-chart-sub {
+  color: var(--accent);
+  font-size: 11px;
+}
+.week-chart-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  align-items: end;
+  height: 76px;
+}
+.week-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+  justify-content: flex-end;
+}
+.week-bar-track {
+  width: 100%;
+  max-width: 24px;
+  height: 52px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.week-bar-fill {
+  width: 100%;
+  background: linear-gradient(180deg, var(--accent), var(--good));
+  border-radius: 6px;
+  transition: height 0.4s ease;
+}
+.week-bar-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.week-bar-col.today .week-bar-label {
+  color: var(--accent);
+}
+
+/* Custom Routine Builder Modal */
+.modal-custom-card {
+  max-width: 640px;
+}
+.custom-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.custom-name-row label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+.custom-name-row input {
+  flex: 1;
+  background: var(--bg-glass);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+}
+.custom-name-row input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.custom-help {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.custom-exercise-picker {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+  margin-bottom: 16px;
+  max-height: 46vh;
+}
+.custom-ex-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+  border: 1px solid var(--line-subtle);
+  flex-wrap: wrap;
+}
+.custom-ex-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.custom-ex-left input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.custom-ex-muscle {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.custom-ex-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+.custom-ex-inputs input {
+  width: 50px;
+  background: var(--bg-panel);
+  border: 1px solid var(--line-subtle);
+  border-radius: 6px;
+  color: var(--accent);
+  font-weight: 700;
+  text-align: center;
+  padding: 4px;
+}
+
+
+/* Hype Boost Button & Workout Beat Pulse */
+.btn-hype {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0b0f09;
+  background: linear-gradient(135deg, var(--accent), var(--good));
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 2px 12px rgba(205, 251, 70, 0.3);
+  transition: all var(--transition-fast);
+}
+.btn-hype:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 4px 18px rgba(205, 251, 70, 0.45);
+}
+.btn-hype:active {
+  transform: scale(0.95);
+}
+.topbar-btn.beat-on {
+  border-color: rgba(111, 227, 163, 0.45);
+  background: rgba(111, 227, 163, 0.14);
+  color: var(--good);
+}
+
+
+/* ??????????? v4.0 MUSCLEWIKI ANATOMY & WIKI EXPLORER ??????????? */
+
+.mode-switcher-bar {
+  display: inline-flex;
+  gap: 8px;
+  padding: 5px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line-subtle);
+  border-radius: 999px;
+  margin-bottom: 22px;
+}
+.mode-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
+  transition: all var(--transition-fast);
+}
+.mode-switch-btn:hover {
+  color: var(--text-main);
+}
+.mode-switch-btn.active {
+  background: var(--accent);
+  color: #0b0f09;
+  box-shadow: 0 4px 18px rgba(205, 251, 70, 0.32);
+}
+
+.wiki-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.wiki-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4.5vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.wiki-sub {
+  color: var(--text-dim);
+  font-size: 13.5px;
+  max-width: 620px;
+  line-height: 1.5;
+}
+.wiki-hero-stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wiki-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (min-width: 920px) {
+  .wiki-layout {
+    grid-template-columns: 430px 1fr;
+  }
+}
+
+/* Anatomy Panel */
+.anatomy-panel {
+  padding: 20px;
+}
+.anatomy-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.anatomy-view-pills {
+  display: inline-flex;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line-subtle);
+}
+.view-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--text-dim);
+  transition: all var(--transition-fast);
+}
+.view-pill.active {
+  background: var(--bg-panel-raised);
+  color: var(--accent);
+  border: 1px solid rgba(205, 251, 70, 0.3);
+}
+.anatomy-hover-chip {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(205, 251, 70, 0.1);
+  border: 1px solid rgba(205, 251, 70, 0.25);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.anatomy-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 50% 45%, rgba(205, 251, 70, 0.06), rgba(8, 11, 8, 0.85));
+  border: 1px solid var(--line-subtle);
+  margin-bottom: 14px;
+}
+.anatomy-stage.single-view {
+  grid-template-columns: 1fr;
+}
+.anatomy-figure-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.anatomy-caption {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.anatomy-svg {
+  width: 100%;
+  max-width: 175px;
+  height: auto;
+  overflow: visible;
+}
+.anatomy-stage.single-view .anatomy-svg {
+  max-width: 225px;
+}
+
+.body-silhouette {
+  fill: #141c13;
+  stroke: #2c3d29;
+  stroke-width: 1.5;
+}
+.muscle-region {
+  fill: rgba(141, 163, 138, 0.28);
+  stroke: rgba(205, 251, 70, 0.3);
+  stroke-width: 1;
+  cursor: pointer;
+  transition: fill 0.18s ease, stroke 0.18s ease, filter 0.18s ease;
+}
+.muscle-region:hover,
+.muscle-region.hovered {
+  fill: rgba(205, 251, 70, 0.52);
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  filter: drop-shadow(0 0 8px rgba(205, 251, 70, 0.55));
+}
+.muscle-region.active {
+  fill: rgba(205, 251, 70, 0.78);
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 12px rgba(205, 251, 70, 0.85));
+}
+
+.muscle-pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.muscle-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-glass);
+  border: 1px solid var(--line-subtle);
+  color: var(--text-dim);
+  transition: all var(--transition-fast);
+}
+.muscle-pill:hover {
+  border-color: rgba(205, 251, 70, 0.4);
+  color: var(--text-main);
+}
+.muscle-pill.active {
+  background: var(--accent);
+  color: #0b0f09;
+  border-color: var(--accent);
+}
+
+/* Wiki Results Panel */
+.wiki-results-panel {
+  padding: 22px;
+}
+.wiki-results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.wiki-muscle-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+.wiki-muscle-sub {
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+.btn-train-muscle {
+  width: auto;
+  padding: 11px 20px;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.wiki-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.wiki-search {
+  flex: 1;
+  min-width: 180px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--line-subtle);
+  border-radius: 999px;
+  padding: 8px 14px;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+}
+.wiki-search:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.wiki-diff-pills {
+  display: inline-flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.wiki-diff-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--bg-glass);
+  border: 1px solid var(--line-subtle);
+  color: var(--text-dim);
+  transition: all var(--transition-fast);
+}
+.wiki-diff-pill.active {
+  background: rgba(205, 251, 70, 0.16);
+  border-color: rgba(205, 251, 70, 0.45);
+  color: var(--accent);
+}
+
+.wiki-exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  max-height: 580px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.wiki-ex-card {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all var(--transition-fast);
+}
+.wiki-ex-card:hover {
+  border-color: rgba(205, 251, 70, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+.wiki-ex-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.wiki-diff-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  background: rgba(111, 227, 163, 0.12);
+  color: var(--good);
+  border: 1px solid rgba(111, 227, 163, 0.3);
+}
+.wiki-diff-badge.Intermediate {
+  background: rgba(96, 205, 255, 0.12);
+  color: var(--info);
+  border-color: rgba(96, 205, 255, 0.3);
+}
+.wiki-diff-badge.Intense {
+  background: rgba(255, 138, 92, 0.14);
+  color: var(--warn);
+  border-color: rgba(255, 138, 92, 0.35);
+}
+.wiki-met-badge {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.wiki-ex-stage {
+  height: 118px;
+  border-radius: var(--radius-md);
+  background: radial-gradient(circle at 50% 45%, rgba(205, 251, 70, 0.08), rgba(14, 19, 13, 0.9));
+  border: 1px solid rgba(205, 251, 70, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.wiki-ex-stage svg {
+  width: 108px;
+  height: 108px;
+  overflow: visible;
+}
+.wiki-ex-name {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.wiki-ex-muscle {
+  font-size: 11.5px;
+  color: var(--accent);
+  font-weight: 500;
+}
+.wiki-ex-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.wiki-ex-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+.wiki-btn-guide {
+  flex: 1;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: var(--bg-glass);
+  border: 1px solid var(--line-subtle);
+  color: var(--text-dim);
+  transition: all var(--transition-fast);
+}
+.wiki-btn-guide:hover {
+  border-color: rgba(205, 251, 70, 0.4);
+  color: var(--text-main);
+}
+.wiki-btn-train {
+  flex: 1;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #0b0f09;
+  transition: all var(--transition-fast);
+}
+.wiki-btn-train:hover {
+  box-shadow: 0 4px 14px rgba(205, 251, 70, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Exercise Detail Wiki Modal */
+.modal-wiki-card {
+  max-width: 680px;
+}
+.wiki-modal-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+  overflow-y: auto;
+}
+@media (min-width: 620px) {
+  .wiki-modal-body {
+    grid-template-columns: 210px 1fr;
+  }
+}
+.wiki-modal-stage {
+  background: radial-gradient(circle at 50% 45%, rgba(205, 251, 70, 0.1), rgba(14, 19, 13, 0.95));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.wiki-modal-meta {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-align: center;
+  line-height: 1.5;
+}
+.wiki-modal-info h4 {
+  font-family: var(--font-display);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  margin-bottom: 6px;
+  margin-top: 12px;
+}
+.wiki-modal-info h4:first-child {
+  margin-top: 0;
+}
+.wiki-modal-info p {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.55;
+}
+.wiki-modal-info .cue-chips {
+  justify-content: flex-start;
+  margin-bottom: 4px;
+}
+.wiki-modal-mistake {
+  background: rgba(255, 138, 92, 0.08);
+  border: 1px solid rgba(255, 138, 92, 0.3);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  color: var(--warn) !important;
+}
+.player-left-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 13. Glute Bridges Loop */
+.avatar-glutebridge .glutebridge-hips {
+  transform-origin: 58px 142px;
+  animation: loopGluteBridge 1.8s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+@keyframes loopGluteBridge {
+  0%, 100% { transform: rotate(0deg); }
+  45%, 60% { transform: rotate(-16deg); }
+}
+.avatar-glutebridge .anim-glute-glow {
+  transform-origin: 104px 134px;
+  animation: loopCorePulse 1.8s ease-in-out infinite;
+}
+
+/* 14. Superman Extensions Loop */
+.avatar-superman .superman-front {
+  transform-origin: 86px 142px;
+  animation: loopSupermanFront 1.9s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+@keyframes loopSupermanFront {
+  0%, 100% { transform: rotate(0deg); }
+  45%, 60% { transform: rotate(15deg); }
+}
+.avatar-superman .superman-legs {
+  transform-origin: 116px 142px;
+  animation: loopSupermanLegs 1.9s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+@keyframes loopSupermanLegs {
+  0%, 100% { transform: rotate(0deg); }
+  45%, 60% { transform: rotate(-14deg); }
+}
+.avatar-superman .anim-superman-glow {
+  transform-origin: 96px 134px;
+  animation: loopCorePulse 1.9s ease-in-out infinite;
+}
+
+/* 15. Floor Tricep Dips Loop */
+.avatar-tricepdip .tricepdip-torso {
+  transform-origin: 98px 132px;
+  animation: loopTricepDip 1.5s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+@keyframes loopTricepDip {
+  0%, 100% { transform: translateY(0); }
+  45%, 58% { transform: translateY(13px); }
+}
+.avatar-tricepdip .tricepdip-arm {
+  animation: loopTricepArm 1.5s ease-in-out infinite;
+}
+@keyframes loopTricepArm {
+  0%, 100% { stroke: #ffcfab; }
+  45%, 58% { stroke: var(--accent); filter: drop-shadow(0 0 7px var(--accent-glow)); }
+}
+
+
+/* YouTube On-Click Video Demo & Media Switcher */
+.media-toggle-bar {
+  display: inline-flex;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid var(--line-subtle);
+  padding: 4px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.media-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  color: var(--text-dim);
+  transition: all var(--transition-fast);
+}
+.media-pill:hover {
+  color: var(--text-main);
+}
+.media-pill.active {
+  background: var(--accent);
+  color: #0b0f09;
+  box-shadow: 0 2px 10px rgba(205, 251, 70, 0.3);
+}
+.yt-embed-box {
+  width: 100%;
+  margin-bottom: 14px;
+}
+.yt-frame-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #060806;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+.yt-frame-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.yt-meta-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+.yt-ext-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--info);
+  text-decoration: none;
+}
+.yt-ext-link:hover {
+  text-decoration: underline;
+}
+.yt-custom-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+.yt-custom-row input {
+  flex: 1;
+  min-width: 0;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--line-subtle);
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: var(--text-main);
+  font-size: 11.5px;
+}
+.yt-custom-row input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.wiki-btn-video {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(96, 205, 255, 0.12);
+  border: 1px solid rgba(96, 205, 255, 0.35);
+  color: var(--info);
+  transition: all var(--transition-fast);
+}
+.wiki-btn-video:hover {
+  background: rgba(96, 205, 255, 0.22);
+  transform: translateY(-1px);
+}
+.modal-wiki-card {
+  max-width: 760px;
+}
+@media (min-width: 620px) {
+  .wiki-modal-body {
+    grid-template-columns: 270px 1fr;
+  }
+}
+
+
+.yt-file-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  text-decoration: none;
+  overflow: hidden;
+}
+.yt-file-fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.65);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.yt-file-fallback:hover img {
+  transform: scale(1.04);
+  filter: brightness(0.8);
+}
+.yt-file-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  text-align: center;
+  background: radial-gradient(circle, rgba(0,0,0,0.25), rgba(0,0,0,0.68));
+}
+.yt-thumb-play {
+  background: var(--accent);
+  color: #0b0f09;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  box-shadow: 0 4px 18px rgba(205, 251, 70, 0.45);
+}
+.yt-file-note {
+  font-size: 10.5px;
+  color: var(--text-main);
+  background: rgba(8, 11, 8, 0.78);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+
+/* Female/Male Body Map Toggle & Coach Voice Picker */
+.anatomy-gender-pills {
+  display: inline-flex;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line-subtle);
+}
+.gender-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--text-dim);
+  transition: all var(--transition-fast);
+}
+.gender-pill:hover {
+  color: var(--text-main);
+}
+.gender-pill.active {
+  background: rgba(111, 227, 163, 0.2);
+  color: var(--good);
+  border: 1px solid rgba(111, 227, 163, 0.45);
+}
+
+.voice-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.voice-select-wrap select {
+  max-width: 170px;
+  background: var(--bg-panel-raised);
+  border: 1px solid var(--line-subtle);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.voice-select-wrap select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.btn-test-voice {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--bg-glass);
+  border: 1px solid var(--line-subtle);
+  color: var(--text-dim);
+}
+.btn-test-voice:hover {
+  color: var(--accent);
+  border-color: rgba(205, 251, 70, 0.35);
+}
+
+/* 16. Sumo Squats Loop */
+.avatar-sumosquat .sumo-upper {
+  animation: loopSumoUpper 1.7s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+@keyframes loopSumoUpper {
+  0%, 100% { transform: translateY(0); }
+  46%, 58% { transform: translateY(28px); }
+}
+.avatar-sumosquat .sumo-leg-l {
+  transform-origin: 58px 166px;
+  animation: loopSquatLegL 1.7s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+.avatar-sumosquat .sumo-leg-r {
+  transform-origin: 142px 166px;
+  animation: loopSquatLegR 1.7s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+.avatar-sumosquat .anim-sumo-shadow {
+  transform-origin: 100px 172px;
+  animation: loopSquatShadow 1.7s ease-in-out infinite;
+}
+
+/* 17. Donkey Kicks Loop */
+.avatar-donkeykick .donkey-kick-leg {
+  transform-origin: 122px 108px;
+  animation: loopDonkeyKick 1.4s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+@keyframes loopDonkeyKick {
+  0%, 100% { transform: rotate(26deg); }
+  45%, 58% { transform: rotate(-20deg); filter: drop-shadow(0 0 6px var(--accent-glow)); }
+}
+.avatar-donkeykick .anim-donkey-glow {
+  transform-origin: 122px 108px;
+  animation: loopCorePulse 1.4s ease-in-out infinite;
+}
+
+/* 18. Knee Push-Ups Loop */
+.avatar-kneepushup .kneepushup-rig {
+  transform-origin: 134px 148px;
+  animation: loopKneePushup 1.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+@keyframes loopKneePushup {
+  0%, 100% { transform: rotate(0deg); }
+  46%, 58% { transform: rotate(12deg); }
+}
+.avatar-kneepushup .kneepushup-arm {
+  animation: loopTricepArm 1.5s ease-in-out infinite;
+}
+
+/* 19. Side Plank Hip Dips Loop */
+.avatar-sideplank .sideplank-body {
+  transform-origin: 162px 148px;
+  animation: loopSidePlank 1.6s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+@keyframes loopSidePlank {
+  0%, 100% { transform: rotate(-4deg); }
+  45%, 58% { transform: rotate(7deg); }
+}
+.avatar-sideplank .anim-sideplank-glow {
+  transform-origin: 104px 134px;
+  animation: loopCorePulse 1.6s ease-in-out infinite;
 }
 
 /* ── Scrollbars ──────────────────────────────────────────── */
